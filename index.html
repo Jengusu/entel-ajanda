@@ -352,7 +352,7 @@ footer button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
     <ul class="cats" id="cats" aria-labelledby="kat"></ul>
     <h2 class="sep" id="prj">Projeler</h2>
     <ul class="cats projs" id="projs" aria-labelledby="prj"></ul>
-    <div class="counter"><h2>Ziyaretçi</h2><div class="odo" id="odo" role="img" aria-label="Toplam 4.812 ziyaret"></div><p><b>+128</b> bu hafta</p><small>Örnek sayı. Blog yayına alınınca gerçek sayaca bağlanır.</small></div>
+    <div class="counter"><h2>Ziyaretçi</h2><div class="odo" id="odo" role="img" aria-label="Toplam 0 ziyaret"></div><small>Sayaç yakında gerçek ziyaretlerle çalışacak.</small></div>
   </aside>
   <main class="page" id="page" aria-live="polite"></main>
 </div>
@@ -365,17 +365,7 @@ const HOURS={
 };
 // Haftalar zaman geçtikçe eklenir; en yeni hafta en üste yazılır. Tarih yok, sadece sıra numarası.
 const WEEKS=[
- {no:1,hour:"dusk",lede:"Bu hafta bilgi ağları üzerine okudum, akşamları da yavaş filmler izledim. Haftanın sorusu: neyi kaydetmeye değer buluyoruz?",
-  read:[
-   {art:"c-nexus",t:"Nexus",by:"Yuval Noah Harari · Kolektif Kitap",note:"Bilgi ağlarının tarihi üzerine iddialı bir çerçeve. Denemem için itiraz noktalarını kenara not ediyorum.",st:"s. 240 / 528"},
-   {art:"c-zuboff",t:"Gözetim Kapitalizmi",by:"Shoshana Zuboff · Okuyan Us",note:"Nexus ile yan yana okuyunca iki kitabın aynı soruya farklı yerlerden baktığı görülüyor.",st:"Başladım"}],
-  watch:[
-   {art:"f-komorebi",t:"Perfect Days",by:"Wim Wenders · 2023 · 124 dk",note:"Sıradan bir günün ne kadar dolu olabileceğini gösteriyor.",st:"Bitti"},
-   {art:"f-samuray",t:"Yedi Samuray",by:"Akira Kurosawa · 1954 · 207 dk",note:"Herkesin izlediği, benim yıllardır ertelediğim film. Üç buçuk saat hiç uzun gelmedi; köylülerin hikâyesi samuraylardan daha çok aklımda kaldı.",st:"Bitti",ayip:true},
-   {art:"f-roma",t:"Roma'nın Kuruluşu",by:"Belgesel · 3 bölüm",note:"Roma tarihi okumalarıma eşlik etsin diye başladım.",st:"2 / 3 bölüm"}],
-  places:[
-   {art:"p-kahve",t:"Kadıköy'de bir kahveci",by:"Kadıköy · Cumartesi sabahı",note:"Pencere kenarında iki saat Nexus okudum."},
-   {art:"p-moda",t:"Moda sahili",by:"Moda · Pazar akşamüstü",note:"Bankta bir kedi ve batan güneş."}]},
+ {no:1,hour:"dusk",lede:"",read:[],watch:[],places:[]}
 ];
 const C={read:"var(--saffron)",watch:"var(--tomato)",places:"var(--teal)"};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -393,11 +383,11 @@ function render(no,anim){
   const page=document.getElementById("page");
   page.innerHTML=`<header class="hero" style="${hv}">${art("hero","Haftanın sahnesi: suyun üzerinden tarihi yarımada ve bir vapur","0 0 1200 460").replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}
       <div class="plate"><h1>${w.no}. Hafta</h1><p>${w.read.length} kitap · ${w.watch.length} film · ${w.places.length} yer</p></div></header>
-    <p class="lede">${esc(w.lede)}</p>
+    ${w.lede?`<p class="lede">${esc(w.lede)}</p>`:""}
     ${sec("Okuduklarım","m-book",w.read,w.read.map(book).join(""),"Bu hafta okuma kaydı yok.")}
     ${sec("İzlediklerim","m-film",w.watch,w.watch.map(e=>media(e,"watch","0 0 320 180")).join(""),"Bu hafta izleme kaydı yok.")}
     ${sec("Gittiğim yerler","m-place",w.places,w.places.map(e=>media(e,"places","0 0 320 240")).join(""),"Bu hafta bir yere not düşmedim.")}
-    <footer><span>Kapaklar ve sahneler, gerçek görseller gelene kadar yer tutan örnek çizimlerdir.</span>
+    <footer><span></span>
       <nav><button data-go="${WEEKS[i+1]?.no??""}" ${WEEKS[i+1]?"":"disabled"}>← Önceki hafta</button><button data-go="${WEEKS[i-1]?.no??""}" ${WEEKS[i-1]?"":"disabled"}>Sonraki hafta →</button></nav></footer>`;
   page.classList.remove("swap","slide"); if(anim){void page.offsetWidth;page.classList.add("swap");}
   document.querySelectorAll(".cats button").forEach(b=>b.setAttribute("aria-current","false"));
@@ -467,7 +457,7 @@ document.getElementById("projs").innerHTML=Object.entries(PROJS).map(([slug,p])=
 document.getElementById("cats").insertAdjacentHTML("beforeend",Object.entries(PROJS).map(([slug,p])=>`<li class="m-proj"><button data-proj="${slug}"><svg aria-hidden="true"><use href="#${p.mark}"/></svg>${p.title}</button></li>`).join(""));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-proj]"); if(!b)return; if(location.hash!=="#"+b.dataset.proj)location.hash=b.dataset.proj; else renderProj(b.dataset.proj); window.scrollTo({top:0,behavior:"smooth"});});
 document.getElementById("aboutBtn").addEventListener("click",()=>{if(location.hash!=="#hakkimda")location.hash="hakkimda";else renderAbout();window.scrollTo({top:0,behavior:"smooth"});});
-(()=>{const v=String(4812).padStart(6,"0");document.getElementById("odo").innerHTML=[...v].map((d,i)=>`<span${i<v.length-String(4812).length?' class="lead"':""}>${d}</span>`).join("");})();
+(()=>{const v=String(0).padStart(6,"0");document.getElementById("odo").innerHTML=[...v].map((d,i)=>`<span${i<v.length-String(0).length?' class="lead"':""}>${d}</span>`).join("");})();
 window.addEventListener("hashchange",()=>route(true));
 route(false);
 </script>
