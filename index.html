@@ -110,6 +110,9 @@ svg{display:block}
 .page{padding:28px 40px 72px;min-width:0;max-width:1180px;overflow-x:clip}
 .hero{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(29,35,64,.55)}
 .hero svg{width:100%;height:auto;aspect-ratio:1200/460}
+.heroimg{display:block;width:100%;height:auto;aspect-ratio:1200/460;object-fit:cover;background:#d9d4c7}
+.credit{position:absolute;right:16px;bottom:16px;max-width:44%;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);font:400 12.5px/1.35 var(--text);color:var(--ink)}
+.credit b{font-weight:700}
 .plate{position:absolute;left:24px;bottom:24px;background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 22px 14px;box-shadow:0 10px 30px -12px rgba(29,35,64,.5)}
 .plate h1{margin:0;font:800 clamp(2.4rem,5vw,4rem)/.9 var(--head);letter-spacing:-.035em}
 .plate p{margin:8px 0 0;font:500 15px/1.3 var(--text);color:var(--ink-2)}
@@ -197,7 +200,8 @@ footer button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
   .weeks button{grid-template-columns:auto auto;padding:8px 12px}
   .weeks .no{font-size:22px}.weeks .dt{font-size:12.5px}.weeks .dots{display:none}
   .page{padding:16px 14px 56px}
-  .hero{border-radius:16px}.hero svg{aspect-ratio:4/3}
+  .hero{border-radius:16px}.hero svg,.heroimg{aspect-ratio:4/3}
+  .credit{top:10px;bottom:auto;right:10px;max-width:70%;font-size:11px;padding:5px 8px}
   .plate{left:12px;bottom:12px;padding:10px 14px;border-radius:12px}.plate p{font-size:13px}
   .lede{font-size:17.5px;margin-top:18px}
   .sec{margin-top:44px}.sec > h2{font-size:25px}
@@ -411,6 +415,7 @@ const HOURS={
 // Haftalar zaman geçtikçe eklenir; en yeni hafta en üste yazılır. Tarih yok, sadece sıra numarası.
 const WEEKS=[
  {no:1,hour:"dusk",lede:"",
+  cover:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Les%20Tr%C3%A8s%20Riches%20Heures%20du%20duc%20de%20Berry%20octobre%20detail.jpg?width=1600",pos:"50% 18%",by:"Limbourg Kardeşler",title:"Très Riches Heures du duc de Berry: Ekim",year:"15. yüzyıl",where:"Musée Condé, Chantilly"},
   read:[{art:"c-tekno",t:"Tekno-Feodalizm: Kapitalizmi Ne Öldürdü?",by:"Yanis Varufakis",note:"Kitap boyunca katıldığım pek çok yer oldu; ama kitabın, kendi kurgusunun altını oyan pek çok yer barındırdığını da düşünüyorum.",st:"Bitti",post:"teknofeodalizm"}],
   watch:[],places:[]}
 ];
@@ -430,7 +435,9 @@ function render(no,anim){
   let i=WEEKS.findIndex(w=>w.no===no); if(i<0)i=0; const w=WEEKS[i];
   const hv=Object.entries(HOURS[w.hour]).map(([k,v])=>`--${k}:${v}`).join(";");
   const page=document.getElementById("page");
-  page.innerHTML=`<header class="hero" style="${hv}">${art("hero","Haftanın sahnesi: suyun üzerinden tarihi yarımada ve bir vapur","0 0 1200 460").replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}
+  const scene=art("hero","Haftanın sahnesi: suyun üzerinden tarihi yarımada ve bir vapur","0 0 1200 460").replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ');
+  const cv=w.cover; window.__scene=scene;
+  page.innerHTML=`<header class="hero" style="${hv}">${cv?`<img class="heroimg" src="${cv.src}" alt="${esc(cv.by+", "+cv.title)}" style="object-position:${cv.pos||"50% 50%"}" onerror="var c=this.nextElementSibling;if(c)c.remove();this.outerHTML=window.__scene"><figcaption class="credit"><b>${esc(cv.by)}</b>, <i>${esc(cv.title)}</i>, ${esc(cv.year)}${cv.where?` · ${esc(cv.where)}`:""}</figcaption>`:scene}
       <div class="plate"><h1>${w.no}. Hafta</h1><p>${[[w.read.length,"kitap"],[w.watch.length,"film"],[w.places.length,"yer"]].filter(x=>x[0]).map(x=>x[0]+" "+x[1]).join(" · ")||"Bu hafta yeni başlıyor"}</p></div></header>
     ${w.lede?`<p class="lede">${esc(w.lede)}</p>`:""}
     ${sec("Okuduklarım","m-book",w.read,w.read.map(book).join(""),"Bu hafta okuma kaydı yok.")}
