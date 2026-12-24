@@ -50,11 +50,22 @@ svg{display:block}
 .cats button[aria-current="true"] small{color:var(--ink-2)}
 .brand{text-decoration:none;color:inherit;border-radius:12px}
 .brand:focus-visible{outline:3px solid var(--saffron);outline-offset:-3px}
-.about-link{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:8px;margin:-8px 20px 14px 76px;padding:6px 10px;border-radius:999px;font:600 13px/1 var(--text);color:#eef0f4;box-shadow:inset 0 0 0 1px #3a4170;transition:background .3s var(--ease)}
+.about-link{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:8px;margin:0;padding:6px 10px;border-radius:999px;font:600 13px/1 var(--text);color:#eef0f4;box-shadow:inset 0 0 0 1px #3a4170;transition:background .3s var(--ease)}
+.brandrow{display:flex;align-items:center;gap:8px;margin:-8px 20px 14px 76px}
+.iglink{display:grid;place-items:center;width:30px;height:30px;border-radius:999px;color:#eef0f4;box-shadow:inset 0 0 0 1px #3a4170;transition:background .3s var(--ease)}
+.iglink svg{width:16px;height:16px}
+.iglink:hover{background:#262d52}
+.iglink:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.contact{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.contact li{display:flex;gap:12px;align-items:center;font-size:18px}
+.contact .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;flex:none}
+.contact .ic svg{width:18px;height:18px}
+.contact a{color:var(--ink);font-weight:600;text-decoration-color:var(--saffron);text-decoration-thickness:2px}
+.contact a:hover{color:var(--teal)}
 .about-link:hover{background:#262d52}
 .about-link[aria-current="true"]{background:#f6f5f1;color:var(--ink);box-shadow:none}
 .about-link:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
-.cats .m-about,.cats .m-proj{display:none}
+.cats .m-about,.cats .m-proj,.cats .m-ig{display:none}
 .cats .m-about button{grid-template-columns:auto}
 .counter{margin:26px 20px 0;padding-top:20px;border-top:1px solid #2e3560}
 .counter h2{margin:0 0 10px!important;padding:0!important;border:0!important}
@@ -168,8 +179,10 @@ footer button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
   .rail{position:sticky;top:0;z-index:3;height:auto;display:flex;align-items:center;background:var(--ink);padding:0;overflow:visible}
   .brand{padding:10px 12px;flex:none}.brand svg{width:34px;height:34px}.brand div{display:none}
   .rail{flex-wrap:wrap}
-  .about-link{display:none}
-  .cats .m-about,.cats .m-proj{display:list-item}
+  .brandrow{display:none}
+  .cats .m-ig a{display:flex;align-items:center;gap:6px;padding:7px 12px 7px 8px;border-radius:12px;color:#eef0f4;text-decoration:none;font:600 14px/1.2 var(--text)}
+  .cats .m-ig svg{width:20px;height:20px}
+  .cats .m-about,.cats .m-proj,.cats .m-ig{display:list-item}
   .cats.projs{display:none}
   .counter{display:none}
   .rail h2{display:none}
@@ -377,7 +390,7 @@ footer button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
 <div class="shell">
   <aside class="rail">
     <a class="brand" href="#hakkimda" aria-label="Entel Ajanda, hakkımda"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>Entel Ajanda</b><span>Okuduklarım, izlediklerim, gittiğim yerler</span></div></a>
-    <button class="about-link" id="aboutBtn">Hakkımda</button>
+    <div class="brandrow"><button class="about-link" id="aboutBtn">Hakkımda</button><a class="iglink" href="https://www.instagram.com/antropocingis/" target="_blank" rel="noopener" aria-label="Instagram: @antropocingis"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a></div>
     <h2 id="arsiv">Haftalar</h2>
     <ul class="weeks" id="weeks" aria-labelledby="arsiv"></ul>
     <h2 class="sep" id="kat">Arşiv</h2>
@@ -468,7 +481,7 @@ function renderAbout(){
     <h1>Ben Kimim ki?</h1>
     <div class="prose"><p>İşe birkaç gereksiz bilgiyle başlayalım. Ortalama bir insan ömrü boyunca dört bin rulo tuvalet kâğıdı kullanır. Elli yedi bin litre su içer, altı fil ağırlığında yemek yer, seksen bin bardaktan fazla çay devirir. Yirmi altı yılını uyuyarak, sekiz ayını tuvalette geçirir. Dünya'nın çevresini iki buçuk kez dolaşacak kadar yürür, ama çoğunlukla evle iş arasında. Kalbi bu arada, kimse ondan bir şey istemeden, üç milyar kez atar.</p><p>Demek ki bir insanın neyi ne kadar tükettiğini aşağı yukarı biliyoruz. Ruloları sayabiliyor, litreleri toplayabiliyor, adımları kilometreye çevirebiliyoruz. Hesabın içinde her şey var, bir tek şey eksik: Bütün bunlar ne için?</p><h2>İnsan ne için yaşar?</h2><p>Nedir yani yaşamak? Daha fazla okumak mı? Daha fazla öğrenmek mi? Keşfetmek mi? Yoksa sadece mutlu olmak mı? Çok büyük bir soru, değil mi? Bu soruya cevap vermeye başlarken biyolojik gerçekleri konu dışı bırakmak istiyorum. İster birbirini seven iki ebeveynin aşkının meyvesi olun ister bir kaza kurşunu; hayat bir şekilde yolunu bulmuş, bir şekilde zihinlerinizde belirli bir entelektüel öbek oluşturmuş. Bu yazıyı okumaya devam ettiğinize göre, içinizde bir yerlerde siz de bu soruyu kendinize sormuşsunuz demektir.</p><p>Bu soruyu didiklemeye nereden başlamalı peki? Tarih boyunca bu soruya kaç farklı şekilde cevap verildi? Mutlu olma istenci, aile, tanrı, sadece tüketmek? Öncelikle bu sorunun bir ölçek sorunu olduğunu düşünüyorum. Yani “İnsan ne için yaşar?” sorusunun ölçeğini topluma, daha da büyütüp bir kıtaya, bir gezegene çekince sorunun anlamsızlaştığını düşünüyorum. Sonuçta bir gezegen neden yaşar ki? Sadece fizik kurallarına bakarak cevap basit. Ama insan? Demek ki sorunun cevabı içimizde bir yerlerde; cevap bizimle ilgili. O zaman sorunun yönünü biraz değiştirelim: Hangi insan neden yaşar? Hatta söz konusu insan olunca bence sorun katmanlaşır. Çünkü yer çekiminin kuralları biz matematiği icat etmeden bin yıl evvel de aynıydı, ama insan her yüz yılda, hatta her on yılda farklı. Demek ki soruyu “Hangi insan, hangi dönemde, ne için yaşar?” diye sormalı. E, 21. yüzyılın daha ikinci çeyreğinde yaşayan ben, diğer bütün dönemler ve insanlar hakkında bu soruya cevap veremeyeceğime göre, kendim ve üç aşağı beş yukarı bana benzer kişiler için bu soruyu cevaplayabilirim. Bu durumda soru yeniden bir sapağa geldi ve asıl soru “Ben kimim?” oldu. Yani “İnsan ne için yaşar?” değil, “Ben ne için yaşıyorum, ben kimim?” sorusuna vardık.</p><p>O zaman sormaktan korkmayalım: Ben kimim? Efendiler ve hanımefendiler, selamlar! Ben Cengiz; Japonlar için Jengusu, Batı yarımküre için ise maalesef Cingis (bana böyle sesleniyorlar). Bir antropolog (ne olduğunu bilmiyorsanız lütfen bakın), bir turizm işçisi, bir kitap kurdu, bir film meraklısı, dahası bir meraklı. Okumayı, izlemeyi, araştırmayı, yeni şeyler öğrenmeyi kendine iş edinmiş bir bilgi işçisiyim. Bu blogun amacı da ben izlerken, okurken ve keşfederken sizleri de bu maceraya ortak etmek.</p><p>Burada ‘izlemeniz gereken 100 film’, ‘okumadan ölürseniz vay halinize 25 kitap’ gibi klişe başlıklar altında bir şeyler önermeyeceğim. Her hafta eski yeni okuduklarımı, izlediklerimi ve keşfettiklerimi sizinle paylaşacağım. Şimdi keyifli okumalar.</p></div>
     <h2>Bana ulaş</h2>
-    <p>İletişim bilgileri yakında.</p></article>
+    <ul class="contact"><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><a href="https://www.instagram.com/antropocingis/" target="_blank" rel="noopener">@antropocingis</a></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><a href="mailto:cengzaltundag@hotmail.com">cengzaltundag@hotmail.com</a></li></ul></article>
     <footer><span>Entel Ajanda</span></footer>`;
   page.classList.remove("swap","slide"); void page.offsetWidth; page.classList.add("slide");
   document.querySelectorAll(".weeks button,.cats button").forEach(b=>b.setAttribute("aria-current","false"));
@@ -496,7 +509,7 @@ document.getElementById("weeks").innerHTML=WEEKS.map(w=>`<li><button data-no="${
 document.querySelectorAll(".weeks button").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.no)));
 const fromHash=()=>{const m=location.hash.match(/^#hafta-(\d+)$/);return m?+m[1]:WEEKS[0].no;};
 document.getElementById("cats").innerHTML=Object.entries(CATS).map(([slug,c])=>`<li><button data-cat="${slug}"><svg aria-hidden="true"><use href="#${c.mark}"/></svg>${c.title}<small>${WEEKS.reduce((a,w)=>a+w[c.key].length,0)}</small></button></li>`).join("");
-document.getElementById("cats").insertAdjacentHTML("beforeend",`<li class="m-about"><button data-about>Hakkımda</button></li>`);
+document.getElementById("cats").insertAdjacentHTML("beforeend",`<li class="m-about"><button data-about>Hakkımda</button></li><li class="m-ig"><a href="https://www.instagram.com/antropocingis/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram</a></li>`);
 document.querySelector("[data-about]").addEventListener("click",()=>{location.hash="hakkimda";window.scrollTo({top:0});});
 document.querySelectorAll(".cats button[data-cat]").forEach(b=>b.addEventListener("click",()=>{if(location.hash!=="#"+b.dataset.cat)location.hash=b.dataset.cat;else renderCat(b.dataset.cat);window.scrollTo({top:0,behavior:"smooth"});}));
 document.getElementById("projs").innerHTML=Object.entries(PROJS).map(([slug,p])=>`<li><button data-proj="${slug}"><svg aria-hidden="true"><use href="#${p.mark}"/></svg>${p.title}<small>${WEEKS.reduce((a,w)=>a+p.pick(w).length,0)}</small></button></li>`).join("");
