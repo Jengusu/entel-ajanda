@@ -422,6 +422,7 @@ let n=0;
 const book=e=>`<article class="book" style="--i:${n++}"><div class="cover">${art(e.art,e.t+" için örnek kapak çizimi","0 0 200 300")}</div><div><h3>${esc(e.t)}</h3><div class="by">${esc(e.by)}</div><p class="note">${esc(e.note)}</p><span class="pill" style="--c:${C.read}">${esc(e.st)}</span>${e.post?`<a class="readbtn" href="#yazi-${e.post}">Yazıyı oku <span aria-hidden="true">→</span></a>`:""}</div></article>`;
 const media=(e,kind,vb)=>`<article class="media" style="--i:${n++}"><div class="pic">${art(e.art,e.t+" için örnek çizim",vb)}</div><div class="txt"><h3>${esc(e.t)}</h3><div class="by">${esc(e.by)}</div><p class="note">${esc(e.note)}</p>${e.st?`<span class="pill" style="--c:${C[kind]}">${esc(e.st)}</span>`:""}${e.ayip?`<button class="tagbtn" data-proj="ayip-defteri"><svg aria-hidden="true"><use href="#m-ayip"/></svg>Ayıp Defteri</button>`:""}</div></article>`;
 function sec(title,mark,items,body,emptyMsg){
+  if(!items.length) return "";
   return `<section class="sec"><h2><svg aria-hidden="true"><use href="#${mark}"/></svg>${title}<small>${items.length?items.length+" kayıt":""}</small></h2>${items.length?`<div class="grid">${body}</div>`:`<div class="empty">${emptyMsg}</div>`}</section>`;
 }
 function render(no,anim){
@@ -430,7 +431,7 @@ function render(no,anim){
   const hv=Object.entries(HOURS[w.hour]).map(([k,v])=>`--${k}:${v}`).join(";");
   const page=document.getElementById("page");
   page.innerHTML=`<header class="hero" style="${hv}">${art("hero","Haftanın sahnesi: suyun üzerinden tarihi yarımada ve bir vapur","0 0 1200 460").replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}
-      <div class="plate"><h1>${w.no}. Hafta</h1><p>${w.read.length} kitap · ${w.watch.length} film · ${w.places.length} yer</p></div></header>
+      <div class="plate"><h1>${w.no}. Hafta</h1><p>${[[w.read.length,"kitap"],[w.watch.length,"film"],[w.places.length,"yer"]].filter(x=>x[0]).map(x=>x[0]+" "+x[1]).join(" · ")||"Bu hafta yeni başlıyor"}</p></div></header>
     ${w.lede?`<p class="lede">${esc(w.lede)}</p>`:""}
     ${sec("Okuduklarım","m-book",w.read,w.read.map(book).join(""),"Bu hafta okuma kaydı yok.")}
     ${sec("İzlediklerim","m-film",w.watch,w.watch.map(e=>media(e,"watch","0 0 320 180")).join(""),"Bu hafta izleme kaydı yok.")}
@@ -508,7 +509,7 @@ function go(no){if(!no)return; if(location.hash!=="#hafta-"+no)location.hash="ha
 document.getElementById("weeks").innerHTML=WEEKS.map(w=>`<li><button data-no="${w.no}"><span class="no">${w.no}</span><span class="dt">Hafta</span><span class="dots" aria-label="${w.read.length} kitap, ${w.watch.length} film, ${w.places.length} yer">${"<i style='background:var(--saffron)'></i>".repeat(w.read.length)}${"<i style='background:var(--tomato)'></i>".repeat(w.watch.length)}${"<i style='background:var(--teal)'></i>".repeat(w.places.length)}</span></button></li>`).join("");
 document.querySelectorAll(".weeks button").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.no)));
 const fromHash=()=>{const m=location.hash.match(/^#hafta-(\d+)$/);return m?+m[1]:WEEKS[0].no;};
-document.getElementById("cats").innerHTML=Object.entries(CATS).map(([slug,c])=>`<li><button data-cat="${slug}"><svg aria-hidden="true"><use href="#${c.mark}"/></svg>${c.title}<small>${WEEKS.reduce((a,w)=>a+w[c.key].length,0)}</small></button></li>`).join("");
+document.getElementById("cats").innerHTML=Object.entries(CATS).filter(([slug,c])=>WEEKS.some(w=>w[c.key].length)).map(([slug,c])=>`<li><button data-cat="${slug}"><svg aria-hidden="true"><use href="#${c.mark}"/></svg>${c.title}<small>${WEEKS.reduce((a,w)=>a+w[c.key].length,0)}</small></button></li>`).join("");
 document.getElementById("cats").insertAdjacentHTML("beforeend",`<li class="m-about"><button data-about>Hakkımda</button></li><li class="m-ig"><a href="https://www.instagram.com/antropocingis/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram</a></li>`);
 document.querySelector("[data-about]").addEventListener("click",()=>{location.hash="hakkimda";window.scrollTo({top:0});});
 document.querySelectorAll(".cats button[data-cat]").forEach(b=>b.addEventListener("click",()=>{if(location.hash!=="#"+b.dataset.cat)location.hash=b.dataset.cat;else renderCat(b.dataset.cat);window.scrollTo({top:0,behavior:"smooth"});}));
