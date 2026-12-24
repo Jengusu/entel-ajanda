@@ -212,6 +212,7 @@ footer button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
   .prose h2{font-size:22px}
 }
 </style>
+<script data-goatcounter="https://jengusu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -401,7 +402,7 @@ footer button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
     <ul class="cats" id="cats" aria-labelledby="kat"></ul>
     <h2 class="sep" id="prj">Projeler</h2>
     <ul class="cats projs" id="projs" aria-labelledby="prj"></ul>
-    <div class="counter"><h2>Ziyaretçi</h2><div class="odo" id="odo" role="img" aria-label="Toplam 0 ziyaret"></div><small>Sayaç yakında gerçek ziyaretlerle çalışacak.</small></div>
+    <div class="counter"><h2>Ziyaretçi</h2><div class="odo" id="odo" role="img" aria-label="Toplam 0 ziyaret"></div><small>toplam ziyaret</small></div>
   </aside>
   <main class="page" id="page" aria-live="polite"></main>
 </div>
@@ -524,8 +525,10 @@ document.getElementById("projs").innerHTML=Object.entries(PROJS).map(([slug,p])=
 document.getElementById("cats").insertAdjacentHTML("beforeend",Object.entries(PROJS).map(([slug,p])=>`<li class="m-proj"><button data-proj="${slug}"><svg aria-hidden="true"><use href="#${p.mark}"/></svg>${p.title}</button></li>`).join(""));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-proj]"); if(!b)return; if(location.hash!=="#"+b.dataset.proj)location.hash=b.dataset.proj; else renderProj(b.dataset.proj); window.scrollTo({top:0,behavior:"smooth"});});
 document.getElementById("aboutBtn").addEventListener("click",()=>{if(location.hash!=="#hakkimda")location.hash="hakkimda";else renderAbout();window.scrollTo({top:0,behavior:"smooth"});});
-(()=>{const v=String(0).padStart(6,"0");document.getElementById("odo").innerHTML=[...v].map((d,i)=>`<span${i<v.length-String(0).length?' class="lead"':""}>${d}</span>`).join("");})();
-window.addEventListener("hashchange",()=>route(true));
+function drawOdo(n){const raw=String(n),v=raw.padStart(6,"0"),o=document.getElementById("odo");o.innerHTML=[...v].map((d,i)=>`<span${i<v.length-raw.length?' class="lead"':""}>${d}</span>`).join("");o.setAttribute("aria-label","Toplam "+n.toLocaleString("tr-TR")+" ziyaret");}
+drawOdo(0);
+fetch("https://jengusu.goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null).then(d=>{if(d){const n=parseInt(String(d.count).replace(/\D/g,""),10);if(!isNaN(n))drawOdo(n);}}).catch(()=>{});
+window.addEventListener("hashchange",()=>{route(true);try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash});}catch(e){}});
 route(false);
 </script>
 </body>
